@@ -1,76 +1,55 @@
-# Forensic Analysis of Instant Messaging Applications on Android Devices (WhatsApp Messenger)
+# Android WhatsApp Digital Forensics
 
-University Digital Forensics Group Project (`ITE15` — HUST SOICT) investigating **WhatsApp Messenger (`com.whatsapp` v2.26.44.71)** on a rooted Android 11 Virtual Device (`DiFo` AVD) following **NIST SP 800-86**.
+Forensic acquisition, database reconstruction, cryptographic keystore inspection, deleted record recovery, and artifact timeline analysis for **WhatsApp Messenger (`com.whatsapp` v2.26.44.71)** on a rooted Android 11 virtual device (`DiFo` AVD) following NIST SP 800-86.
 
----
+## Team Allocation
 
-## 1. Team Workload & Scope Division (4 Members — 100% Pure WhatsApp)
+| Member | Student ID | Scope |
+| :--- | :---: | :--- |
+| Le Viet Cuong | `20235586` | Rooted AVD setup, manifest backup audit, sandbox acquisition (SHA-256), active chat/contact/call reconstruction |
+| Hoang Quoc Huy | `20235594` | Signal E2EE keystore (`axolotl.db`), local backup key (`files/key`), auxiliary SQLite databases |
+| Nguyen Ngoc Linh | `20235599` | SQLite header verification, WAL differential recovery, B-Tree page carving for deleted messages and call logs |
+| Dinh Ha Hai | `20235589` | Non-database artifacts (`shared_prefs/`, media EXIF, `cache/`, `files/.trash/`) and unified forensic timeline |
 
-| Member | Student ID | Assigned Role & Forensic Pillar | Input Evidence Folder | Output Directory | Status |
-| :--- | :---: | :--- | :--- | :--- | :---: |
-| **Le Viet Cuong** | `20235586` | **Role 1:** Testbed Setup, `allowBackup` Audit, Root Acquisition (SHA-256 Chain of Custody) & Active WhatsApp Chat/Contact/Call Reconstruction | `dumps/whatsapp/` | `results/reconstruction_logs/whatsapp/` & `results/hash_table.csv` | **COMPLETED (100%)** |
-| **Hoang Quoc Huy** | `20235594` | **Role 2:** Signal Protocol E2EE Database (`axolotl.db`), Local Backup Key (`files/key` 158B) & Auxiliary WhatsApp SQLite DBs (`status.db`, `stickers.db`, `chatsettings.db`, `companion_devices.db`, `media.db`, `sync.db`) | `dumps/for_huy/` | `results/reconstruction_logs/huy_crypto_dbs/` | **PENDING (Huy)** |
-| **Nguyen Ngoc Linh** | `20235599` | **Role 3:** Deleted WhatsApp Message & Call Log Recovery — Pre-Checkpoint WAL Comparison (`msgstore.db-wal`, `wa_calllog_dummy.db-wal`) & B-Tree Leaf Page Carving (`call_log` table) | `dumps/for_linh/` (`for_linh/`) | `results/carved_sms_calls/` | **COMPLETED (100%)** |
-| **Dinh Ha Hai** | `20235589` | **Role 4:** Non-Database WhatsApp Artifacts (`shared_prefs/*.xml`, `cache/`, EXIF Stripping on Sent Media, `files/.trash/` Deletion Staging) & Unified Timeline Correlation | `dumps/for_hai/` | `results/timeline/` | **PENDING (Hai)** |
-
----
-
-## 2. Repository Structure
+## Repository Structure
 
 ```text
 project/
-├── docs/
-│   ├── IM_Forensics_Literature_Matrix.xlsx     # 7 WhatsApp & SQLite papers (W01-W07) + Methods Synthesis
-│   ├── IM_Forensics_Task_Plan_1Month.xlsx      # 4-member WhatsApp task breakdown & status tracking
-│   ├── IM_Forensics_Environment_Versions.xlsx  # Testbed & 18 WhatsApp SQLite DB inventory
-│   └── LAB_NOTES_AND_FINDINGS.md               # Empirical notes & completed findings (Cuong & Linh)
+├── docs/                                # Literature matrix, task plan, environment notes
+├── schemas/                             # Standardized CSV output schemas and ground-truth log
 ├── scripts/
-│   ├── cuong_extraction/                       # [COMPLETED] Role 1 scripts (Cuong)
-│   │   ├── setup_android_cli.ps1               # Rooted Android 11 DiFo AVD setup
-│   │   ├── check_allowbackup.sh                # Manifest allowBackup & BackupAgent audit
-│   │   ├── extract_wa_tg.ps1                   # Rooted ADB extraction & SHA-256 hashing
-│   │   ├── generate_dummy_calls_sms.py         # Packages team dumps (for_huy, for_linh, for_hai)
-│   │   ├── generate_sample_data.py             # Sanitized WhatsApp sample DB generator
-│   │   └── whatsapp_reconstruct.py             # Active contacts, messages & calls reconstruction
-│   ├── huy_crypto_dbs/                         # [TODO] Role 2 scripts (Huy)
-│   │   └── README_TODO.md                      # Instructions for axolotl.db, key & auxiliary DBs
-│   ├── linh_recovery/                          # [COMPLETED] Role 3 scripts (Linh)
-│   │   ├── sqlite_header_check.py              # 100-byte SQLite header inspector
-│   │   ├── recover_deleted_records.py          # Read-only WAL comparison & B-tree leaf page carving
-│   │   └── README_TODO.md                      # Role 3 scope, method, and integrity caveat
-│   └── hai_artifacts/                          # [TODO] Role 4 scripts (Hai)
-│       └── README_TODO.md                      # Instructions for shared_prefs, EXIF, .trash & timeline
-├── sample_data/                                # Sanitized WhatsApp SQLite databases safe for public Git
-│   └── whatsapp/                               # Sanitized wa.db & msgstore.db
+│   ├── cuong_extraction/                # AVD setup, allowBackup audit, extraction, active reconstruction
+│   ├── huy_crypto_dbs/                  # E2EE and auxiliary SQLite database analysis
+│   ├── linh_recovery/                   # SQLite header check and deleted record recovery
+│   └── hai_artifacts/                   # Shared preferences, media EXIF, cache, and timeline scripts
+├── dumps/                               # Local raw evidence (gitignored)
 └── results/
-    ├── allowbackup_audit.txt                   # Static manifest backup audit output (Cuong)
-    ├── hash_table.csv                          # 30 SHA-256 chain-of-custody entries (Cuong & Linh)
-    ├── carved_sms_calls/                       # Recovered deleted records JSON (Linh - COMPLETED)
-    ├── reconstruction_logs/
-    │   ├── whatsapp/                           # Active wa_contacts.csv, wa_messages.csv, wa_calls.csv (Cuong)
-    │   └── huy_crypto_dbs/                     # Output directory for Huy
-    └── timeline/                               # Output directory for Hai
+    ├── allowbackup_result.csv           # Manifest backup audit
+    ├── hash_table.csv                   # SHA-256 chain-of-custody log
+    ├── reconstruction_logs/             # Reconstructed contacts, messages, calls, and E2EE summaries
+    ├── carved_sms_calls/                # Recovered deleted messages and call logs
+    └── timeline/                        # Unified cross-artifact timeline
 ```
 
----
+## Quick Start
 
-## 3. Quick Start & Verification (Roles 1 & 3 — Completed by Cuong & Linh)
-
-1. **Generate or refresh team raw WhatsApp evidence dumps and SHA-256 hash table (Cuong):**
+1. **Acquire raw sandbox & external media from the rooted AVD:**
    ```powershell
-   python scripts/cuong_extraction/generate_dummy_calls_sms.py
+   powershell -ExecutionPolicy Bypass -File .\scripts\cuong_extraction\extract_whatsapp.ps1
    ```
-2. **Run Cuong's active WhatsApp reconstruction (preserving 100% SHA-256 integrity):**
+2. **Reconstruct active contacts, messages, and call logs:**
    ```powershell
    python scripts/cuong_extraction/whatsapp_reconstruct.py --dump-dir ./dumps/whatsapp --out-dir ./results/reconstruction_logs/whatsapp
    ```
-3. **Inspect SQLite 100-byte headers (Linh):**
+3. **Inspect SQLite headers and run deleted record recovery:**
    ```powershell
    python scripts/linh_recovery/sqlite_header_check.py ./dumps/for_linh/msgstore.db
-   python scripts/linh_recovery/sqlite_header_check.py ./dumps/for_linh/wa_calllog_dummy.db
+   python scripts/linh_recovery/recover_deleted_records.py --evidence-dir ./dumps/for_linh --output-dir ./results/carved_sms_calls
    ```
-4. **Reproduce Linh's read-only deleted-record recovery (`message._id=6`, `call_log._id=2`, `call_log._id=4`):**
-   ```powershell
-   python scripts/linh_recovery/recover_deleted_records.py
-   ```
-   Outputs are written to `results/carved_sms_calls/recovered_records.json` without modifying source evidence hashes.
+
+## Forensic Notes
+
+- **Preserve WAL state:** Do not force-stop WhatsApp before running `extract_whatsapp.ps1`; closing connections can trigger an automatic SQLite WAL checkpoint and overwrite deleted frames.
+- **Read-only isolation:** Always copy `.db`, `.db-wal`, and `.db-shm` into a temporary directory before querying so source SHA-256 hashes remain unchanged.
+- **Windows extraction:** Sanitize `:` to `_` in Firebase filenames when unpacking `com.whatsapp_datadump.tar.gz` on NTFS.
+- **Privacy:** Never commit `dumps/` to Git. `whatsapp_reconstruct.py` masks phone-based JIDs by default (`--no-mask` disables masking locally).
