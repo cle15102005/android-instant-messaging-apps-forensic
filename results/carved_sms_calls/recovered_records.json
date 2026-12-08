@@ -1,7 +1,12 @@
 {
-  "generated_utc": "2026-12-07T17:44:59Z",
+  "generated_utc": "2026-12-08T11:18:58Z",
   "privacy_masking_enabled": true,
   "source_evidence_unchanged": true,
+  "reading_guide": {
+    "recovered_records": "Each item is a result found by one of the methods run; human_readable gives its plain-language status, explanation, and message content where applicable.",
+    "message_content": "For a deleted message, content_source is record.text_data. For a revoked message, the text is a surviving quote residual, not a restoration of the original row.",
+    "not_recovered_by_current_methods": "Means the specified method found no matching residual. It does not prove that the data is impossible to recover by every other forensic method."
+  },
   "sqlite_header": {
     "file": "msgstore.db",
     "size_bytes": 2871296,
@@ -15,6 +20,18 @@
     "sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c"
   },
   "evidence_hashes": [
+    {
+      "file": "calllog.db",
+      "manifest_post_sha256": null,
+      "current_sha256": "0ad73c421415f7ce54ec1c017f20bb8564189e2393f9cf13f279558b92311f81",
+      "status": "UNTRACKED"
+    },
+    {
+      "file": "mmssms.db",
+      "manifest_post_sha256": null,
+      "current_sha256": "a58e5792cab99853863de2a33e2e9f8914efd23081781188cfb9e11c40c2def4",
+      "status": "UNTRACKED"
+    },
     {
       "file": "msgstore.db",
       "manifest_post_sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c",
@@ -50,6 +67,24 @@
       "manifest_post_sha256": "cbfe29ab1e1ad6a43f730262666dbd64f5f95b9e45e93eacb52dac4ff970753d",
       "current_sha256": "cbfe29ab1e1ad6a43f730262666dbd64f5f95b9e45e93eacb52dac4ff970753d",
       "status": "MATCH"
+    },
+    {
+      "file": "wa_calllog_dummy.db",
+      "manifest_post_sha256": null,
+      "current_sha256": "ad591a6c4b3e247c0e6a5cf2d5fefc2318bb860b993a07b67d0444c532fe8b05",
+      "status": "UNTRACKED"
+    },
+    {
+      "file": "wa_calllog_dummy.db-shm",
+      "manifest_post_sha256": null,
+      "current_sha256": "cb99ec8dda423d175fa434c1d8e2783d42b6444591f2e2ba908aa7b5ca5152df",
+      "status": "UNTRACKED"
+    },
+    {
+      "file": "wa_calllog_dummy.db-wal",
+      "manifest_post_sha256": null,
+      "current_sha256": "eec6e9816f7d8f00a94a995fbbcece280f3701cffa31fa1e457eb24cde11e287",
+      "status": "UNTRACKED"
     }
   ],
   "wal_analysis": {
@@ -380,7 +415,7 @@
       }
     ]
   },
-  "btree_secure_delete_audit": {
+  "btree_freeblock_audit": {
     "main_message_page": {
       "page_number": 98,
       "cell_count": 31,
@@ -419,7 +454,29 @@
       "freeblock_head": 0,
       "freeblocks": []
     },
-    "empirical_conclusion": "WhatsApp v2.26.44.71 enforces PRAGMA secure_delete=ON: deleted B-Tree cells in newly written WAL frames (Frame #50 on Page 98, Frame #71 on Page 35) are immediately zero-overwritten inside their freeblocks. However, uncheckpointed main DB pages and prior WAL frames retain intact unzeroed cells."
+    "active_wal_frames_with_zero_wiped_freeblocks": [
+      {
+        "frame_number": 8,
+        "page_number": 98,
+        "freeblock_count": 4
+      },
+      {
+        "frame_number": 16,
+        "page_number": 98,
+        "freeblock_count": 4
+      },
+      {
+        "frame_number": 50,
+        "page_number": 98,
+        "freeblock_count": 5
+      },
+      {
+        "frame_number": 71,
+        "page_number": 35,
+        "freeblock_count": 1
+      }
+    ],
+    "observation": "Freeblock payloads in the listed active WAL frames were zeroed in this evidence set; this observation does not establish a database-wide secure_delete setting."
   },
   "wal_diff_summary": {
     "main_message_count": 31,
@@ -479,11 +536,40 @@
       "quoted_residual_found": true
     }
   ],
+  "not_recovered_by_current_methods": [
+    {
+      "artifact": "revoked_whatsapp_message",
+      "record_id": 26,
+      "status": "NOT_RECOVERED_BY_CURRENT_METHOD",
+      "reason": "No message_quoted row with a matching revoked_key_id was found in the WAL-merged database.",
+      "scope_note": "This only records the result of the quote-residual search; it does not prove that no other recoverable copy exists."
+    },
+    {
+      "artifact": "revoked_whatsapp_message",
+      "record_id": 27,
+      "status": "NOT_RECOVERED_BY_CURRENT_METHOD",
+      "reason": "No message_quoted row with a matching revoked_key_id was found in the WAL-merged database.",
+      "scope_note": "This only records the result of the quote-residual search; it does not prove that no other recoverable copy exists."
+    },
+    {
+      "artifact": "revoked_whatsapp_message",
+      "record_id": 28,
+      "status": "NOT_RECOVERED_BY_CURRENT_METHOD",
+      "reason": "No message_quoted row with a matching revoked_key_id was found in the WAL-merged database.",
+      "scope_note": "This only records the result of the quote-residual search; it does not prove that no other recoverable copy exists."
+    }
+  ],
   "recovered_records": [
     {
       "artifact": "deleted_whatsapp_message",
       "record_id": 31,
       "recovery_method": "immutable_main_db_vs_wal_snapshot_and_raw_wal_frame_decoding",
+      "human_readable": {
+        "status": "RECOVERED",
+        "explanation": "The row exists in the immutable main database but is absent from the WAL-merged view. Its text was read from the main database; raw B-tree cell decoding also succeeded.",
+        "message_content": "Tesst 6",
+        "content_source": "record.text_data"
+      },
       "source_file": "msgstore.db",
       "source_sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c",
       "evidence_location": {
@@ -531,6 +617,12 @@
       "artifact": "deleted_whatsapp_call_log",
       "record_id": 1,
       "recovery_method": "immutable_main_db_vs_wal_snapshot",
+      "human_readable": {
+        "status": "RECOVERED",
+        "explanation": "The call-log row exists in the immutable main database but is absent from the WAL-merged view. This is call metadata, not a message.",
+        "message_content": null,
+        "content_source": "not_applicable_call_log"
+      },
       "source_file": "msgstore.db",
       "source_sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c",
       "evidence_location": {
@@ -558,6 +650,12 @@
       "artifact": "revoked_whatsapp_message_via_quote_residual",
       "record_id": 29,
       "recovery_method": "message_revoked_to_message_quoted_key_id_join",
+      "human_readable": {
+        "status": "RECOVERED_FROM_QUOTE_RESIDUAL",
+        "explanation": "The original message row was not restored. This text was found in message_quoted by matching its key ID to the revoked-key tombstone.",
+        "message_content": ":)))",
+        "content_source": "message_quoted.text_data"
+      },
       "source_file": "msgstore.db",
       "source_sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c",
       "chat_jid": "1916xxxx76279@lid",

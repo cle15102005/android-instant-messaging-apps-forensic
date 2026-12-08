@@ -1,17 +1,38 @@
-# Deleted & Revoked Record Recovery (Nguyen Ngoc Linh)
+# Deleted & Revoked WhatsApp Record Recovery (Nguyen Ngoc Linh)
 
-## Inputs (`dumps/for_linh/`)
-- `msgstore.db` (+ `-wal`, `-shm`): Live WhatsApp database containing messages, revoked tombstones (`message_type = 15`), quoted replies, and `call_log`.
-- `wa.db` (+ `-wal`, `-shm`): WhatsApp contacts database.
+## Evidence
 
-## Usage
+The current local evidence directory is `for_linh/` at the repository root.
+The recovery reads `msgstore.db` and its `-wal`/`-shm` sidecars. Other files in
+that directory are hashed for the before/after integrity check, but are not
+queried by this recovery script.
+
+## Run
+
+From the repository root in PowerShell:
+
 ```powershell
-python scripts/linh_recovery/sqlite_header_check.py ./dumps/for_linh/msgstore.db
-python scripts/linh_recovery/recover_deleted_records.py --evidence-dir ./dumps/for_linh --output-dir ./results/carved_sms_calls
+python .\scripts\linh_recovery\sqlite_header_check.py .\for_linh\msgstore.db
+python .\scripts\linh_recovery\recover_deleted_records.py
 ```
 
-## Output (`results/carved_sms_calls/recovered_records.json`)
-- Verifies SQLite 100-byte header (`WAL` mode, `4,096 B` pages) and `msgstore.db-wal` layout (`126` frames: `75` active-salt + `51` stale-salt).
-- Recovers UI-deleted `message._id = 31` (`"Tesst 6"`) and `call_log._id = 1` via read-only immutable main DB vs. WAL-merged comparison and raw B-Tree leaf (`0x0D`) WAL frame decoding.
-- Audits B-Tree freeblocks to confirm `PRAGMA secure_delete = ON` zero-wiping in newly written WAL frames (`Frame #50`, `Frame #71`).
-- Recovers revoked message `msg_id = 29` payload (`":)))"`) via `message_revoked` × `message_quoted` join while preserving pre/post SHA-256 invariance.
+The second command defaults to `.\for_linh` and writes
+`.\results\carved_sms_calls\recovered_records.json`. Override either path with
+`--evidence-dir` or `--output-dir` when needed. Phone-number JIDs are masked by
+default; `--no-mask` disables that protection.
+
+## Current recovery findings
+
+The latest run against the current evidence recovered:
+
+- `message._id=31` from the immutable main database/WAL comparison and prior WAL
+  frames; absent from the WAL-merged snapshot.
+- `call_log._id=1` from the immutable main database; absent from the
+  WAL-merged snapshot.
+- Revoked message `_id=29` through a `message_revoked` / `message_quoted`
+  residual join.
+
+WAL and B-tree observations, exact evidence hashes, record fields, and source
+integrity status are recorded in `results/carved_sms_calls/recovered_records.json`.
+The reported frame counts and freeblock observations are calculated from each
+run; they are not hard-coded assumptions about a particular WhatsApp version.

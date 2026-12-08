@@ -30,7 +30,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_EVIDENCE_DIR = ROOT / "dumps" / "for_linh"
+DEFAULT_EVIDENCE_DIR = ROOT / "for_linh"
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "carved_sms_calls"
 
 PHONE_JID_RE = re.compile(r"(\+?\d{4})\d{3,6}(\d{3})")
@@ -409,6 +409,16 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
                                 "artifact": "revoked_whatsapp_message_via_quote_residual",
                                 "record_id": r_mid,
                                 "recovery_method": "message_revoked_to_message_quoted_key_id_join",
+                                "human_readable": {
+                                    "status": "RECOVERED_FROM_QUOTE_RESIDUAL",
+                                    "explanation": (
+                                        "The original message row was not restored. This text was "
+                                        "found in message_quoted by matching its key ID to the "
+                                        "revoked-key tombstone."
+                                    ),
+                                    "message_content": q_match["recovered_text"],
+                                    "content_source": "message_quoted.text_data",
+                                },
                                 "source_file": msgstore_db.name,
                                 "source_sha256": initial_hashes[msgstore_db.name],
                                 "chat_jid": entry["chat_jid"],
@@ -465,6 +475,17 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
                     "artifact": "deleted_whatsapp_message",
                     "record_id": mid,
                     "recovery_method": "immutable_main_db_vs_wal_snapshot_and_raw_wal_frame_decoding",
+                    "human_readable": {
+                        "status": "RECOVERED",
+                        "explanation": (
+                            "The row exists in the immutable main database but is absent from the "
+                            "WAL-merged view. Its text was read from the main database; raw B-tree "
+                            "cell decoding "
+                            + ("also succeeded." if cell else "did not produce a decodable cell.")
+                        ),
+                        "message_content": row[6],
+                        "content_source": "record.text_data",
+                    },
                     "source_file": msgstore_db.name,
                     "source_sha256": initial_hashes[msgstore_db.name],
                     "evidence_location": {
@@ -503,6 +524,15 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
                     "artifact": "deleted_whatsapp_call_log",
                     "record_id": cid,
                     "recovery_method": "immutable_main_db_vs_wal_snapshot",
+                    "human_readable": {
+                        "status": "RECOVERED",
+                        "explanation": (
+                            "The call-log row exists in the immutable main database but is absent "
+                            "from the WAL-merged view. This is call metadata, not a message."
+                        ),
+                        "message_content": None,
+                        "content_source": "not_applicable_call_log",
+                    },
                     "source_file": msgstore_db.name,
                     "source_sha256": initial_hashes[msgstore_db.name],
                     "evidence_location": {
@@ -537,6 +567,17 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
         {k: v for k, v in f.items() if k != "cells"}
         for f in wal_info["target_frame_details"]
     ]
+    zero_wiped_wal_freeblocks = [
+        {
+            "frame_number": frame["frame_number"],
+            "page_number": frame["page_number"],
+            "freeblock_count": len(frame["freeblocks"]),
+        }
+        for frame in wal_frame_audit
+        if frame["salt_status"] == "ACTIVE"
+        and frame["freeblocks"]
+        and all(freeblock["payload_zero_wiped"] for freeblock in frame["freeblocks"])
+    ]
 
     # Verify manifest and pre/post SHA-256 invariance
     hash_rows = []
@@ -560,6 +601,20 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "privacy_masking_enabled": mask,
         "source_evidence_unchanged": True,
+        "reading_guide": {
+            "recovered_records": (
+                "Each item is a result found by one of the methods run; human_readable gives its "
+                "plain-language status, explanation, and message content where applicable."
+            ),
+            "message_content": (
+                "For a deleted message, content_source is record.text_data. For a revoked message, "
+                "the text is a surviving quote residual, not a restoration of the original row."
+            ),
+            "not_recovered_by_current_methods": (
+                "Means the specified method found no matching residual. It does not prove that the "
+                "data is impossible to recover by every other forensic method."
+            ),
+        },
         "sqlite_header": header_info,
         "evidence_hashes": hash_rows,
         "wal_analysis": {
@@ -577,7 +632,7 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
             "target_pages": wal_info["target_pages"],
             "target_frame_audit": wal_frame_audit,
         },
-        "btree_secure_delete_audit": {
+        "btree_freeblock_audit": {
             "main_message_page": {
                 "page_number": msg_root,
                 "cell_count": main_msg_leaf["cell_count"],
@@ -591,11 +646,10 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
                 "freeblock_head": main_call_leaf["freeblock_head"],
                 "freeblocks": main_call_leaf["freeblocks"],
             },
-            "empirical_conclusion": (
-                "WhatsApp v2.26.44.71 enforces PRAGMA secure_delete=ON: deleted B-Tree cells "
-                "in newly written WAL frames (Frame #50 on Page 98, Frame #71 on Page 35) are "
-                "immediately zero-overwritten inside their freeblocks. However, uncheckpointed "
-                "main DB pages and prior WAL frames retain intact unzeroed cells."
+            "active_wal_frames_with_zero_wiped_freeblocks": zero_wiped_wal_freeblocks,
+            "observation": (
+                "Freeblock payloads in the listed active WAL frames were zeroed in this evidence "
+                "set; this observation does not establish a database-wide secure_delete setting."
             ),
         },
         "wal_diff_summary": {
@@ -607,6 +661,23 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
             "deleted_call_log_ids": deleted_call_ids,
         },
         "revoked_tombstones": revoked_rows,
+        "not_recovered_by_current_methods": [
+            {
+                "artifact": "revoked_whatsapp_message",
+                "record_id": row["message_id"],
+                "status": "NOT_RECOVERED_BY_CURRENT_METHOD",
+                "reason": (
+                    "No message_quoted row with a matching revoked_key_id was found in the "
+                    "WAL-merged database."
+                ),
+                "scope_note": (
+                    "This only records the result of the quote-residual search; it does not prove "
+                    "that no other recoverable copy exists."
+                ),
+            }
+            for row in revoked_rows
+            if not row["quoted_residual_found"]
+        ],
         "recovered_records": recovered_records,
     }
 
@@ -617,10 +688,16 @@ def run(evidence_dir: Path, output_dir: Path, mask: bool = True) -> None:
     print(f"  - Pre-checkpoint WAL-deleted messages : {deleted_msg_ids}")
     print(f"  - Pre-checkpoint WAL-deleted calls    : {deleted_call_ids}")
     print(f"  - Revoked messages with quote residual: {[r['record_id'] for r in recovered_revoked_quotes]}")
+    print(
+        "  - Revoked messages without quote residual: "
+        f"{[r['message_id'] for r in revoked_rows if not r['quoted_residual_found']]}"
+    )
     print(f"Source evidence unchanged: {initial_hashes == after_hashes}")
     for row in hash_rows:
-        if row["status"] != "MATCH":
+        if row["status"] == "MISMATCH":
             print(f"WARNING: {row['file']} manifest status = {row['status']}")
+        elif row["status"] == "UNTRACKED":
+            print(f"INFO: {row['file']} has no matching Deleted_Recovery manifest entry")
 
 
 def main() -> None:
