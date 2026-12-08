@@ -1,23 +1,21 @@
-# Standardized CSV Schemas
+# Standardized Output Schemas
 
-All scripts in `scripts/` must output CSV files conforming to these exact column headers so they can be merged seamlessly in Week 3 (Integration Checkpoint).
-
-## 1. `results/hash_table.csv` (Cuong, Linh, Huy)
+## 1. `results/hash_table.csv`
 ```csv
-timestamp_utc,member,app_or_source,device_path,local_file,size_bytes,sha256_on_device,sha256_after_pull,match_status
+Timestamp,Target_Role,Artifact_Name,Local_Relative_Path,File_Size_Bytes,SHA256_Pre_Acquisition,SHA256_Post_Acquisition,Integrity_Status
 ```
 
-## 2. `results/allowbackup_result.csv` (Cuong)
+## 2. `results/allowbackup_result.csv`
 ```csv
 app,package_name,version_name,target_sdk,allow_backup_flag,notes
 ```
 
-## 3. `results/recovery_report.csv` (Linh)
-```csv
-db_name,test_case,wal_mode_offset18,auto_vacuum_offset52,secure_delete_verified,deleted_count,recovered_wal,recovered_freelist,partial_count,recovery_rate_percent,notes
-```
+## 3. `results/reconstruction_logs/whatsapp/`
+- `wa_contacts.csv`: `jid,number,display_name,wa_name,status,status_timestamp,is_whatsapp_user,status_timestamp_utc`
+- `wa_messages.csv`: `msg_id,chat_jid,sender_jid,from_me,timestamp,message_type,text_data,status,media_file_path,media_mime_type,media_size,quoted_text,revoked_key_id,timestamp_utc,direction,forensic_note`
+- `wa_calls.csv`: `call_id,peer_jid,from_me,timestamp,video_call,duration,call_result,bytes_transferred,timestamp_utc,direction,call_type,result_label`
 
-## 4. `results/artifact_inventory.csv` (Hai)
+## 4. `results/timeline/unified_forensic_timeline.csv`
 ```csv
-app,artifact_category,device_path,file_type,size_bytes,mtime_utc,forensic_value,extracted_summary,sha256
+timestamp_utc,source_artifact,event_type,actor,summary,sha256
 ```

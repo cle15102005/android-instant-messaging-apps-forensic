@@ -1,3 +1,4 @@
-call_id,peer_jid,from_me,timestamp,video_call,duration,call_result,timestamp_utc,direction
-1,84901234567@s.whatsapp.net,1,1794213600000,0,65,5,2026-11-09T08:40:00Z,OUTGOING
-3,84909888777@s.whatsapp.net,1,1794214000000,1,210,5,2026-11-09T08:46:40Z,OUTGOING
+call_id,peer_jid,from_me,timestamp,video_call,duration,call_result,bytes_transferred,timestamp_utc,direction,call_type,result_label
+2,1916xxxx76279@lid,1,1796457035177,0,0,0,0,2026-12-05T07:50:35Z,OUTGOING,VOICE,CANCELLED
+3,1916xxxx76279@lid,1,1796552365264,0,0,2,0,2026-12-06T10:19:25Z,OUTGOING,VOICE,MISSED
+4,1916xxxx76279@lid,1,1796552734332,0,6,5,24634,2026-12-06T10:25:34Z,OUTGOING,VOICE,CONNECTED

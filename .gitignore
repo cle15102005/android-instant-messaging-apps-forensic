@@ -1,4 +1,4 @@
-# Forensic evidence & device dumps (NEVER commit raw PII or large dumps)
+# Forensic evidence & device dumps (never commit raw PII or large archives)
 dumps/
 evidence/
 working_copy/
@@ -9,7 +9,7 @@ working_copy_*/
 *.zip
 *.7z
 
-# SQLite databases & journals (except explicitly whitelisted in sample_data/)
+# SQLite databases & journals
 *.db
 *.db-wal
 *.db-shm
@@ -19,9 +19,6 @@ working_copy_*/
 *.crypt12
 *.crypt14
 *.crypt15
-!sample_data/**/*.db
-!sample_data/**/*.db-wal
-!sample_data/**/*.db-shm
 
 # APKs & binaries
 *.apk
@@ -37,8 +34,9 @@ encrypted_backup.key
 local.properties
 .env
 
-# Reference papers (never commit copyrighted PDFs to Git)
+# Reference papers & local report builds
 docs/papers/
+report_latex/
 *.pdf
 
 # Python & IDE
@@ -52,9 +50,7 @@ venv/
 ~$*.docx
 .DS_Store
 Thumbs.db
-
 .vs/
-report_latex/
 
-# Local recovery notes (keep out of Git)
+# Local recovery notes
 results/carved_sms_calls/RECOVERY_PROCESS.md
