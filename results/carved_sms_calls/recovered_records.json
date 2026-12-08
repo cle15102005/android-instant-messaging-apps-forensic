@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T11:18:58Z",
+  "generated_utc": "2026-12-08T13:41:22Z",
   "privacy_masking_enabled": true,
   "source_evidence_unchanged": true,
   "reading_guide": {
@@ -20,18 +20,6 @@
     "sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c"
   },
   "evidence_hashes": [
-    {
-      "file": "calllog.db",
-      "manifest_post_sha256": null,
-      "current_sha256": "0ad73c421415f7ce54ec1c017f20bb8564189e2393f9cf13f279558b92311f81",
-      "status": "UNTRACKED"
-    },
-    {
-      "file": "mmssms.db",
-      "manifest_post_sha256": null,
-      "current_sha256": "a58e5792cab99853863de2a33e2e9f8914efd23081781188cfb9e11c40c2def4",
-      "status": "UNTRACKED"
-    },
     {
       "file": "msgstore.db",
       "manifest_post_sha256": "acf9d9e5073c47d8727c43d10959705c6388f808f517f7fc3b25090d33cca41c",
@@ -67,24 +55,6 @@
       "manifest_post_sha256": "cbfe29ab1e1ad6a43f730262666dbd64f5f95b9e45e93eacb52dac4ff970753d",
       "current_sha256": "cbfe29ab1e1ad6a43f730262666dbd64f5f95b9e45e93eacb52dac4ff970753d",
       "status": "MATCH"
-    },
-    {
-      "file": "wa_calllog_dummy.db",
-      "manifest_post_sha256": null,
-      "current_sha256": "ad591a6c4b3e247c0e6a5cf2d5fefc2318bb860b993a07b67d0444c532fe8b05",
-      "status": "UNTRACKED"
-    },
-    {
-      "file": "wa_calllog_dummy.db-shm",
-      "manifest_post_sha256": null,
-      "current_sha256": "cb99ec8dda423d175fa434c1d8e2783d42b6444591f2e2ba908aa7b5ca5152df",
-      "status": "UNTRACKED"
-    },
-    {
-      "file": "wa_calllog_dummy.db-wal",
-      "manifest_post_sha256": null,
-      "current_sha256": "eec6e9816f7d8f00a94a995fbbcece280f3701cffa31fa1e457eb24cde11e287",
-      "status": "UNTRACKED"
     }
   ],
   "wal_analysis": {

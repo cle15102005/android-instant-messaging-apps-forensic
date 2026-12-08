@@ -36,6 +36,7 @@ local.properties
 
 # Reference papers & local report builds
 docs/papers/
+report/
 report_latex/
 *.pdf
 

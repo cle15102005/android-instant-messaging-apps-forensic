@@ -10,9 +10,7 @@ vẹn, nhưng không được truy vấn trong lần recovery này.
 
 `results/hash_table.csv` ghi lại các đường dẫn thu thập ban đầu dưới
 `dumps/for_linh/`. Sáu file WhatsApp có entry `Deleted_Recovery` trong manifest
-có SHA-256 khớp với file hiện tại; vị trí cục bộ hiện tại là `for_linh/`.
-Các database SMS/cuộc gọi Android và `wa_calllog_dummy.db` không có entry tương
-ứng trong manifest và không phải nguồn của các kết quả bên dưới.
+có SHA-256 khớp (`MATCH`) với file hiện tại.
 
 ## 2. Quy trình forensic tổng thể của project
 
@@ -144,10 +142,9 @@ số điện thoại trong JID; nội dung tin nhắn trong JSON không bị che
   8 và 16 trên trang 98, frame 50 trên trang 98, và frame 71 trên trang 35
   đều được quan sát là zero. Đây là quan sát của các frame cụ thể trong bộ
   chứng cứ, không phải kết luận về cấu hình SQLite nói chung.
-- `source_evidence_unchanged` là `true`. Sáu file có trong manifest
+- `source_evidence_unchanged` là `true`. Cả sáu file trong manifest
   `Deleted_Recovery` (`msgstore.db` cùng WAL/SHM và `wa.db` cùng WAL/SHM) đều
-  có trạng thái `MATCH`. Những file còn lại được ghi là `UNTRACKED`, không
-  được dùng để tạo ba bản ghi khôi phục.
+  có trạng thái `MATCH`.
 
 Chi tiết trường dữ liệu, hash, kết quả carving, trạng thái WAL và vị trí chứng
 cứ được lưu trong `recovered_records.json`. Không khôi phục hay ghi ngược vào
@@ -190,11 +187,3 @@ Mục `not_recovered_by_current_methods` liệt kê các revoked tombstone `_id=
 `27`, `28`: lần tìm quote residual không thấy hàng `message_quoted` có
 `revoked_key_id` khớp. Đây là “không tìm thấy bằng phương pháp hiện tại”, không
 phải kết luận dữ liệu không thể khôi phục bằng bất kỳ phương pháp nào.
-
-## 6. Khác với ghi chú recovery trước đây
-
-Các kết quả `_id=6`, `_id=2`, `_id=4` và marker `WA_CALL_DEL_*` trong ghi chú cũ
-thuộc bộ dữ liệu khác và không được xác nhận bởi lần chạy hiện tại. Script
-hiện tại làm việc trên `msgstore.db` thực tế trong `for_linh`; nó không sử dụng
-`wa_calllog_dummy.db` để tạo kết quả. Dùng JSON mới làm nguồn số liệu cho báo
-cáo, không sao chép các kết quả cũ sang báo cáo mới.
