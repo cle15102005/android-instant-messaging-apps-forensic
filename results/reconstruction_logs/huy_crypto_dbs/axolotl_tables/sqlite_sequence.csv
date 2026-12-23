@@ -1,0 +1,10 @@
+name,seq
+identities,2
+signed_prekeys,1
+prekeys,1624
+prekey_uploads,1
+e2ee_stanza_queue,9
+chat_stanza_queue,6
+preacks,63
+unordered_stanza_queue,5
+sessions,1

@@ -1,0 +1,148 @@
+identifier,kind,identifier_sources,evidence,layer,table,column,row_index,match,file_offset,region,wal_frame,wal_frame_status,page,offset_in_page,identifier_in_live_sql_view,context
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db,SQL (WAL-merged live view),identities,recipient_id,2,integer_equals,,,,,,,,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db,SQL (WAL-merged live view),sessions,recipient_account_id,1,text_contains,,,,,,,,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db,raw bytes,,,,,57329,main_db_page,,,14,4081,True,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db,raw bytes,,,,,61425,main_db_page,,,15,4081,True,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db,raw bytes,,,,,65521,main_db_page,,,16,4081,True,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,16497,wal_frame_page,4,committed,14,4081,True,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,32977,wal_frame_page,8,committed,14,4081,True,1916xxxx76279
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,49424,wal_frame_page,12,committed,27,4048,False,1916xxxx76279@lid1916xxxx76279@lidk
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,49443,wal_frame_page,12,committed,27,4067,False,1916xxxx76279@lid1916xxxx76279@lidk
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,53572,wal_frame_page,13,committed,30,4076,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,73197,wal_frame_page,18,committed,31,3101,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,73216,wal_frame_page,18,committed,31,3120,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,73553,wal_frame_page,18,committed,31,3457,False,}-'sur1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,73572,wal_frame_page,18,committed,31,3476,False,}-'sur1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,73909,wal_frame_page,18,committed,31,3813,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,73928,wal_frame_page,18,committed,31,3832,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,90604,wal_frame_page,22,committed,34,4028,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,90628,wal_frame_page,22,committed,34,4052,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,90652,wal_frame_page,22,committed,34,4076,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,94724,wal_frame_page,23,committed,35,4028,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,94748,wal_frame_page,23,committed,35,4052,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,94772,wal_frame_page,23,committed,35,4076,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,102984,wal_frame_page,25,committed,27,4048,False,1916xxxx76279@lid1916xxxx76279@lidk
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,103003,wal_frame_page,25,committed,27,4067,False,1916xxxx76279@lid1916xxxx76279@lidk
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,axolotl.db-wal,raw bytes,,,,,152028,wal_frame_page,37,committed,37,3652,False,0@s.whatsapp.net0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,axolotl.db-wal,raw bytes,,,,,152044,wal_frame_page,37,committed,37,3668,False,0@s.whatsapp.net0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,axolotl.db-wal,raw bytes,,,,,164815,wal_frame_page,40,committed,40,4079,False,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,axolotl.db-wal,raw bytes,,,,,168935,wal_frame_page,41,committed,41,4079,False,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,221517,wal_frame_page,54,committed,31,3101,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,221536,wal_frame_page,54,committed,31,3120,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,221873,wal_frame_page,54,committed,31,3457,False,}-'sur1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,221892,wal_frame_page,54,committed,31,3476,False,}-'sur1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,230684,wal_frame_page,56,committed,35,4028,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,230708,wal_frame_page,56,committed,35,4052,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,251284,wal_frame_page,61,committed,34,4028,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,251308,wal_frame_page,61,committed,34,4052,False,1916xxxx76279@lid
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,255457,wal_frame_page,62,committed,14,4081,True,1916xxxx76279
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,258597,wal_frame_page,63,committed,31,3101,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,258616,wal_frame_page,63,committed,31,3120,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,258953,wal_frame_page,63,committed,31,3457,False,}-'sur1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,258972,wal_frame_page,63,committed,31,3476,False,}-'sur1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,262717,wal_frame_page,64,committed,31,3101,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,262736,wal_frame_page,64,committed,31,3120,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,271884,wal_frame_page,66,committed,35,4028,False,1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,292484,wal_frame_page,71,committed,34,4028,False,1916xxxx76279@lid
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,296657,wal_frame_page,72,committed,14,4081,True,1916xxxx76279
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,299797,wal_frame_page,73,committed,31,3101,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,299816,wal_frame_page,73,committed,31,3120,False,1916xxxx76279@lid1916xxxx76279@lid
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,337857,wal_frame_page,82,committed,14,4081,True,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,346097,wal_frame_page,84,committed,14,4081,True,1916xxxx76279
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,350184,wal_frame_page,85,committed,27,4048,False,1916xxxx76279@lid1916xxxx76279@lidk
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,350203,wal_frame_page,85,committed,27,4067,False,1916xxxx76279@lid1916xxxx76279@lidk
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,axolotl.db-wal,raw bytes,,,,,366692,wal_frame_page,89,committed,30,4076,False,1916xxxx76279@lid
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,399657,wal_frame_page,97,stale_or_invalid,14,4081,True,1916xxxx76279
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,axolotl.db-wal,raw bytes,,,,,412017,wal_frame_page,100,stale_or_invalid,14,4081,True,1916xxxx76279
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,axolotl.db-wal,raw bytes,,,,,453194,wal_frame_page,110,stale_or_invalid,40,4058,False,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,axolotl.db-wal,raw bytes,,,,,457314,wal_frame_page,111,stale_or_invalid,41,4058,False,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,status.db,SQL (WAL-merged live view),status_info,chat_jid,1,text_contains,,,,,,,,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,status.db,SQL (WAL-merged live view),status_info_ranking_signals,chat_jid,1,text_contains,,,,,,,,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,status.db,raw bytes,,,,,61424,main_db_page,,,15,4080,True,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,status.db,raw bytes,,,,,65428,main_db_page,,,16,3988,True,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,status.db,raw bytes,,,,,69616,main_db_page,,,17,4080,True,0@s.whatsapp.net
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,status.db,raw bytes,,,,,233456,main_db_page,,,57,4080,True,0@s.whatsapp.net
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db,SQL (WAL-merged live view),settings,jid,3,text_contains,,,,,,,,1787xxxx43344@lid
+1787xxxx43344,jid_user,user part of 1787xxxx43344@lid,chatsettings.db,SQL (WAL-merged live view),settings,jid,3,text_contains,,,,,,,,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db,SQL (WAL-merged live view),settings,jid,4,text_contains,,,,,,,,1916xxxx76279@lid
+1916xxxx76279,jid_user,user part of 1916xxxx76279@lid,chatsettings.db,SQL (WAL-merged live view),settings,jid,4,text_contains,,,,,,,,1916xxxx76279@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db,SQL (WAL-merged live view),settings,jid,5,text_contains,,,,,,,,0@s.whatsapp.net
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,90343,wal_frame_page,22,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,98840,wal_frame_page,24,committed,8,4024,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,106823,wal_frame_page,26,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,110943,wal_frame_page,27,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,115063,wal_frame_page,28,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,119183,wal_frame_page,29,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,123303,wal_frame_page,30,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,127423,wal_frame_page,31,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,131543,wal_frame_page,32,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,135663,wal_frame_page,33,committed,7,3767,True,1787xxxx43344@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,139783,wal_frame_page,34,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,143837,wal_frame_page,35,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,143903,wal_frame_page,35,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,152376,wal_frame_page,37,committed,8,4000,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,152400,wal_frame_page,37,committed,8,4024,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,160317,wal_frame_page,39,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,160383,wal_frame_page,39,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,164437,wal_frame_page,40,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,164503,wal_frame_page,40,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,168557,wal_frame_page,41,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,168623,wal_frame_page,41,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,172677,wal_frame_page,42,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,172743,wal_frame_page,42,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,176797,wal_frame_page,43,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,176863,wal_frame_page,43,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,180917,wal_frame_page,44,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,180983,wal_frame_page,44,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,185037,wal_frame_page,45,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,185103,wal_frame_page,45,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,189157,wal_frame_page,46,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,189223,wal_frame_page,46,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,193277,wal_frame_page,47,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,193343,wal_frame_page,47,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,197397,wal_frame_page,48,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,197463,wal_frame_page,48,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,201517,wal_frame_page,49,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,201583,wal_frame_page,49,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,205637,wal_frame_page,50,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,205703,wal_frame_page,50,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,209757,wal_frame_page,51,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,209823,wal_frame_page,51,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,213877,wal_frame_page,52,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,213943,wal_frame_page,52,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,217997,wal_frame_page,53,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,218063,wal_frame_page,53,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,222117,wal_frame_page,54,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,222183,wal_frame_page,54,committed,7,3767,True,1787xxxx43344@lid
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,226237,wal_frame_page,55,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,226303,wal_frame_page,55,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,230294,wal_frame_page,56,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,230357,wal_frame_page,56,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,230423,wal_frame_page,56,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,238875,wal_frame_page,58,committed,8,3979,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,238896,wal_frame_page,58,committed,8,4000,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,238920,wal_frame_page,58,committed,8,4024,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,246774,wal_frame_page,60,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,246837,wal_frame_page,60,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,246903,wal_frame_page,60,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,250894,wal_frame_page,61,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,250957,wal_frame_page,61,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,251023,wal_frame_page,61,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,255014,wal_frame_page,62,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,255077,wal_frame_page,62,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,255143,wal_frame_page,62,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,259134,wal_frame_page,63,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,259197,wal_frame_page,63,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,259263,wal_frame_page,63,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,263254,wal_frame_page,64,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,263317,wal_frame_page,64,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,263383,wal_frame_page,64,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,267374,wal_frame_page,65,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,267437,wal_frame_page,65,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,267503,wal_frame_page,65,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,271494,wal_frame_page,66,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,271557,wal_frame_page,66,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,271623,wal_frame_page,66,committed,7,3767,True,1787xxxx43344@lid
+0@s.whatsapp.net,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,275614,wal_frame_page,67,committed,7,3638,True,0@s.whatsapp.net
+1916xxxx76279@lid,jid,Role1 wa_calls.csv | Role1 wa_messages.csv | Role3 deleted_whatsapp_call_log _id=1,chatsettings.db-wal,raw bytes,,,,,275677,wal_frame_page,67,committed,7,3701,True,1916xxxx76279@lid
+1787xxxx43344@lid,jid,Role1 wa_messages.csv,chatsettings.db-wal,raw bytes,,,,,275743,wal_frame_page,67,committed,7,3767,True,1787xxxx43344@lid

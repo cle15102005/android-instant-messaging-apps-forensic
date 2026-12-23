@@ -1,0 +1,51 @@
+WhatsApp local backup key (/data/data/com.whatsapp/files/key) - structural analysis
+Role 2 - Hoang Quoc Huy (20235594). Secret fields are redacted (SHA-256 fingerprint only).
+
+Evidence file : key
+Size          : 158 bytes
+SHA-256       : a365439a70766507fbf896998ed9e6eb26c96ad50aae7d81f5503d9531d98457
+Manifest      : MATCH (results/hash_table.csv, Crypto_Auxiliary)
+Key type      : Key14 (131-byte payload): crypt12/crypt14 local-backup key
+
+Byte map
+--------
+Offset (dec)  Offset (hex)    Len  Field                             Value / note
+0..26         0x00..0x1A       27  Java serialization header         aced0005757200025b42acf317f8060854e0020000787000000083
+  0..1                          2    stream magic (STREAM_MAGIC)     0xACED (aced)
+  2..3                          2    stream version                  5 (0005)
+  4..4                          1    TC_ARRAY                        0x75 (75)
+  5..5                          1    TC_CLASSDESC                    0x72 (72)
+  6..7                          2    class name length               2 (0002)
+  8..9                          2    class name                      '[B' (5b42)
+  10..17                        8    serialVersionUID                0xACF317F8060854E0 (acf317f8060854e0)
+  18..18                        1    classDescFlags (SC_SERIALIZABLE)0x02 (02)
+  19..20                        2    field count                     0 (0000)
+  21..21                        1    TC_ENDBLOCKDATA                 0x78 (78)
+  22..22                        1    superclass TC_NULL              0x70 (70)
+  23..26                        4    array length (int32)            131 (00000083)
+27..28        0x1B..0x1C        2  cipher_version                    0001
+29..29        0x1D..0x1D        1  key_version                       02
+30..61        0x1E..0x3D       32  server_salt                       <REDACTED> sha256:42badb270a8fda13
+62..77        0x3E..0x4D       16  google_id_salt                    <REDACTED> sha256:c3f6c0d0cdf2b0e3
+78..109       0x4E..0x6D       32  hashed_google_id                  <REDACTED> sha256:73284690b593035a
+110..125      0x6E..0x7D       16  iv                                00000000000000000000000000000000
+126..157      0x7E..0x9D       32  aes256_cipher_key                 <REDACTED> sha256:f5688278b175ce4c
+
+Validation checks
+-----------------
+[PASS] Java STREAM_MAGIC = 0xACED, STREAM_VERSION = 5 -> aced0005
+[PASS] TC_ARRAY (0x75) + TC_CLASSDESC (0x72) for class '[B' (byte[]) -> 75 72 '[B'
+[PASS] serialVersionUID of byte[] = 0xACF317F8060854E0 -> ACF317F8060854E0
+[PASS] Java serialization header length = 27 bytes -> 27
+[PASS] declared array length equals remaining bytes -> declared=131, remaining=131
+[PASS] payload length = 131 bytes (crypt12/crypt14 key format) -> Key14 (131-byte payload): crypt12/crypt14 local-backup key
+[PASS] total file size = 158 bytes -> 158
+[PASS] cipher_version = 0x0001 -> 0001
+[PASS] key_version in {0x01, 0x02, 0x03} -> 02
+[PASS] hashed_google_id = SHA-256(google_id_salt) -> self-consistency of the key file (value not printed)
+[PASS] IV field is zeroed (real IV is stored in each .crypt14 header) -> 00000000000000000000000000000000
+[PASS] AES-256 key is 32 bytes and not all-zero -> sha256:f5688278b175ce4c
+
+Reference layout: wa-crypt-tools (ElDavoo), src/wa_crypt_tools/lib/key/key14.py -
+cipher version (2) | key version (1) | server salt (32) | googleIdSalt (16) |
+hashedGoogleId = SHA-256(googleIdSalt) (32) | IV, zeroed (16) | AES-256 cipher key (32).

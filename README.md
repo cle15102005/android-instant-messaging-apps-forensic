@@ -41,7 +41,11 @@ project/
    ```powershell
    python scripts/cuong_extraction/whatsapp_reconstruct.py --dump-dir ./dumps/whatsapp --out-dir ./results/reconstruction_logs/whatsapp
    ```
-3. **Inspect SQLite headers and run deleted record recovery:**
+3. **Analyze the Signal keystore, backup key, and auxiliary databases:**
+   ```powershell
+   python scripts/huy_crypto_dbs/analyze_crypto_aux_dbs.py
+   ```
+4. **Inspect SQLite headers and run deleted record recovery:**
    ```powershell
    python scripts/linh_recovery/sqlite_header_check.py ./dumps/for_linh/msgstore.db
    python scripts/linh_recovery/recover_deleted_records.py --evidence-dir ./dumps/for_linh --output-dir ./results/carved_sms_calls
@@ -52,4 +56,4 @@ project/
 - **Preserve WAL state:** Do not force-stop WhatsApp before running `extract_whatsapp.ps1`; closing connections can trigger an automatic SQLite WAL checkpoint and overwrite deleted frames.
 - **Read-only isolation:** Always copy `.db`, `.db-wal`, and `.db-shm` into a temporary directory before querying so source SHA-256 hashes remain unchanged.
 - **Windows extraction:** Sanitize `:` to `_` in Firebase filenames when unpacking `com.whatsapp_datadump.tar.gz` on NTFS.
-- **Privacy:** Never commit `dumps/` to Git. `whatsapp_reconstruct.py` masks phone-based JIDs by default (`--no-mask` disables masking locally).
+- **Privacy:** Never commit `dumps/` to Git. `whatsapp_reconstruct.py` masks phone-based JIDs by default (`--no-mask` disables masking locally). `analyze_crypto_aux_dbs.py` redacts private keys and AES key material and masks account numbers in every output file.

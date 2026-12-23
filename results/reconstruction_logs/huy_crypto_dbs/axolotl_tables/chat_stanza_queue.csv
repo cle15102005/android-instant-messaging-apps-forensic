@@ -1,0 +1,1 @@
+_id,stanza_id,stanza_key,stanza_class,chat_type,chat_jid,sender_jid,stanza_payload,stanza_type,protobuf,decrypt_metadata,generated,time_sec,create_time_ms,sort_id,process_count,time_sec_utc,create_time_ms_utc
