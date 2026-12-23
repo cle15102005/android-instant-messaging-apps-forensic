@@ -1,0 +1,2 @@
+_id,device_id,record,timestamp,recipient_account_id,recipient_account_type,session_type,session_scope,timestamp_utc,record_decoded,session_version,remote_registration_id,local_registration_id,remote_identity_public,sender_chain_index,receiver_chains,pending_prekey_id,previous_sessions
+1,0,<BLOB 644 B sha256:01e1646521d19c8b>,1796456114,1916xxxx76279,1,0,0,2026-12-05T07:35:14Z,True,3,2068181680,2124721336,33B type 0x05 sha256:cd706b0fd379bcca,1,5,,1

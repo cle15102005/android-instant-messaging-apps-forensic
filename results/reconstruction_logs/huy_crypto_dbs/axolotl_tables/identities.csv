@@ -1,0 +1,3 @@
+_id,recipient_id,recipient_type,device_id,registration_id,public_key,private_key,next_prekey_id,next_kyber_prekey_id,timestamp,account_encryption_attestation_type,mark_as_verified,mark_as_verified_action_seq,timestamp_utc,public_key_info,private_key_present
+1,-1,0,0,2124721336,<BLOB 33 B sha256:7cfc45a9a9ab3ee1>,<REDACTED BLOB 32 B>,4025687,14469378,1796455938,0,,,2026-12-05T07:32:18Z,33B type 0x05 sha256:7cfc45a9a9ab3ee1,True
+2,1916xxxx76279,1,0,,<BLOB 33 B sha256:cd706b0fd379bcca>,,,,1796456111,0,,,2026-12-05T07:35:11Z,33B type 0x05 sha256:cd706b0fd379bcca,False

@@ -1,0 +1,2 @@
+chat_jid,first_status_timestamp,last_expired_status_timestamp,user_mentioned_count,group_mentioned_count,has_music_count,resharable_status_count,close_sharing_status_count,cached_engagement_data,cached_engagement_timestamp,cross_app_from_fb_count,cross_app_from_ig_count,first_status_timestamp_utc,last_expired_status_timestamp_utc,cached_engagement_timestamp_utc
+0@s.whatsapp.net,1794212574000,1794212574000,,,,,,<BLOB 74 B sha256:b2a6d9a0a6b8e80f>,1794157200000,,,2026-11-09T08:22:54Z,2026-11-09T08:22:54Z,2026-11-08T17:00:00Z

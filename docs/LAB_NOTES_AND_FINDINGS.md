@@ -29,3 +29,20 @@
 - **Revoked Message (`Delete for Everyone`) Residual Recovery:**
   - Cross-joining `message_revoked.revoked_key_id` against `message_quoted.key_id` recovers the original payload `":)))"` (`2026-12-06T10:26:58Z`) of remotely revoked message `msg_id = 29` (`revoked_key_id = ACDE381E946EEAD086A6981CCC698011`, revoked `2026-12-06T10:51:45Z`) from quoting reply `msg_id = 32` (`"Ok"`).
 - **Evidence Integrity:** All 6 files in `dumps/for_linh/` verified `MATCH` against `results/hash_table.csv` before and after recovery (`source_evidence_unchanged = true`).
+
+## 4. E2EE Keystore, Backup Key & Auxiliary Databases (Hoang Quoc Huy)
+- **Integrity & Method (`scripts/huy_crypto_dbs/analyze_crypto_aux_dbs.py`):** All 22 files in `dumps/for_huy/` verified `MATCH` against `results/hash_table.csv` and were unchanged after the run. Each database is read from a temporary copy, once without and once with its WAL. Outputs are in `results/reconstruction_logs/huy_crypto_dbs/`.
+- **Local Identity (`identities`, `signed_prekeys`):** The local key pair (`recipient_id = -1`, `registration_id = 2124721336`) and the signed prekey (`id = 6501530`) were both created at `2026-12-05T07:32:18Z`. One prekey upload is recorded at `07:34:42Z`.
+- **E2EE Session with the Partner (`sessions`):**
+  - The partner identity key was stored at `07:35:11Z`, and the single session (version 3) carries the timestamp `07:35:14Z`. The remote identity key inside the session record matches the `identities` row.
+  - WAL frames retain 7 earlier versions of this session record.
+- **One-Time Prekeys (`prekeys`):** 1,623 rows remain while `sqlite_sequence` records 1,624 insertions. The only missing row is `_id = 1`, consistent with one prekey consumed when the session was established. The 33 gaps in `prekey_id` are regular batch boundaries, not consumed keys.
+- **Transient Stanza Queues (WAL only):** `e2ee_stanza_queue` is empty in the live view, but WAL frames retain three processed stanzas from the partner with server times `2026-12-06T10:51:45Z`, `10:51:48Z`, and `10:51:52Z`. The first equals the revocation time of `msg_id = 29` reported in Section 3.
+- **Clock Offset (relevant to the unified timeline):** The same three stanzas have `create_time_ms` values of `10:33:29Z` to `10:33:30Z`, about 18 minutes behind their server times. This suggests the emulator clock was running late at that point, so sent and received timestamps should not be ordered without checking this offset.
+- **Backup Key (`files/key`):** 158 bytes: a 27-byte Java serialization header and a 131-byte payload in the crypt12/crypt14 key layout, with the 32-byte AES-256 key at offset `126..158`. All 12 structural checks passed. No encrypted backup is available in the evidence, so decryption was not tested.
+- **Auxiliary Databases:**
+  - `chatsettings.db`, `companion_devices.db`, `media.db`, and `sync.db` have an empty 4,096-byte main file. All of their tables and rows exist only in the WAL.
+  - `chatsettings.db`: the WAL retains 24 earlier chat-entry times for the partner chat (`2026-12-05T07:35:23Z` to `2026-12-06T10:53:31Z`) and 10 for the account's own chat. The live view shows only the latest value of each.
+  - `media.db`: `media_job` is empty in the live view, but the WAL retains four deleted jobs. Three match the sent media in `msg_id = 5`, `14`, and `21` to within about one second.
+  - `companion_devices.db` has no linked-device row, and `sync.db` has no pending mutation.
+  - `status.db` has no remaining status, although `sqlite_sequence` shows that three existed. `stickers.db` holds 117 downloadable packs and 72 stickers.

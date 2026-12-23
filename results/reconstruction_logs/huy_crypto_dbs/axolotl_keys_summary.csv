@@ -1,0 +1,18 @@
+table,key_columns,columns,table_in_main_file,rows_main_file_only,rows_wal_merged,rows_only_via_wal,summary,exported_csv
+android_metadata,locale,1,True,1,1,0,1 row(s),axolotl_tables/android_metadata.csv
+chat_stanza_queue,"_id, stanza_id, stanza_key, stanza_class, chat_type, chat_jid, sender_jid, stanza_payload, stanza_type, protobuf, decrypt_metadata, generated, time_sec, create_time_ms, sort_id, process_count",16,True,0,0,0,0 row(s),axolotl_tables/chat_stanza_queue.csv
+e2ee_stanza_queue,"_id, stanza_id, stanza_key, stanza_class, chat_type, chat_jid, sender_jid, stanza_payload, offline_count, e2ee_retry_count, has_pkmsg, has_skmsg, time_sec, create_time_ms, sort_id, process_count",16,True,0,0,0,0 row(s),axolotl_tables/e2ee_stanza_queue.csv
+fast_ratchet_sender_keys,"_id, group_id, sender_id, sender_type, device_id, record",6,True,0,0,0,0 sender key record(s); states holding a private signing key (own sender key): 0,axolotl_tables/fast_ratchet_sender_keys.csv
+identities,"recipient_id, registration_id, public_key, private_key, next_prekey_id, timestamp",13,True,2,2,0,"2 row(s): 1 local identity key pair, 1 remote identity key(s); local: recipient_id=-1, registration_id=2124721336, public key 33B type 0x05 sha256:7cfc45a9a9ab3ee1, private key 32 B (redacted), next_prekey_id=4025687; remote: recipient_id=1916xxxx76279, device_id=0, public key 33B type 0x05 sha256:cd706b0fd379bcca, timestamp 2026-12-05T07:35:11Z",axolotl_tables/identities.csv
+kyber_prekeys,"_id, prekey_id, sent_to_server, record, direct_distribution, upload_timestamp, last_resort_key",7,True,0,0,0,0 row(s),axolotl_tables/kyber_prekeys.csv
+message_base_key,"msg_key_remote_jid, msg_key_from_me, msg_key_id, timestamp",9,True,0,0,0,0 row(s),axolotl_tables/message_base_key.csv
+pq_session_upgrade_device_state,"_id, device_jid, status",3,True,0,0,0,0 row(s),axolotl_tables/pq_session_upgrade_device_state.csv
+preacks,"_id, ptn",2,True,1,0,-1,0 row(s),axolotl_tables/preacks.csv
+prekey_uploads,upload_timestamp,3,True,1,1,0,1 row(s); upload_timestamp 2026-12-05T07:34:42Z..2026-12-05T07:34:42Z,axolotl_tables/prekey_uploads.csv
+prekeys,"prekey_id, sent_to_server, record",7,True,1623,1623,0,"1623 one-time prekeys, prekey_id 4024030..4025685 (33 gaps); sent_to_server={'1': 811, '0': 812}; 1623/1623 records decode as PreKeyRecord (id match 1623, 33 B public key 0x05 1623, 32 B private key 1623)",axolotl_tables/prekeys.csv
+sender_keys,"group_id, sender_id, record",8,True,0,0,0,0 sender key record(s); states holding a private signing key (own sender key): 0,axolotl_tables/sender_keys.csv
+sessions,"recipient_id, device_id, record, timestamp",8,True,1,1,0,1 session record(s); decoded 1; session_version {'3': 1}; with pending prekey 0,axolotl_tables/sessions.csv
+signed_prekeys,"prekey_id, timestamp, record",5,True,1,1,0,"1 signed prekey(s); id=6501530 created 2026-12-05T07:32:18Z; record: 33B type 0x05 sha256:bd31d70721e78f3b public key, 32 B private key (redacted), 64 B signature, embedded timestamp 2026-12-05T07:32:18Z",axolotl_tables/signed_prekeys.csv
+sqlite_sequence,"name, seq",2,True,9,9,0,9 row(s),axolotl_tables/sqlite_sequence.csv
+stanza_sts,"stanza_type, sts",2,True,0,0,0,0 row(s),axolotl_tables/stanza_sts.csv
+unordered_stanza_queue,"_id, stanza_id, stanza_key, stanza_class, stanza_type, stanza_payload, protobuf, decrypt_metadata, chat_type, chat_jid, sender_jid, time_sec, create_time_ms, process_count",14,True,0,0,0,0 row(s),axolotl_tables/unordered_stanza_queue.csv
